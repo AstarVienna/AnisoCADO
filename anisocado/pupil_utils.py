@@ -589,7 +589,7 @@ def generateCoordSegments(D, rot):
     # le tableau [x,y] est de taille (2,6,798). Faut un transpose a la con
     # pour le transformer en (6,2,798) pour pouvoir faire le np.dot
     # correctement. En sortie, xrot est (2,6,798).
-    xyrot = np.dot(mrot, np.transpose(np.array([x, y]), (1, 0, 2)))
+    xyrot = np.tensordot(mrot, np.array([x, y]), axes=1)
 
     return xyrot[0], xyrot[1]
 
